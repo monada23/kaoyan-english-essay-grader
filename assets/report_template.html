@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>考研英语作文阅卷试卷与批改报告</title>
+  <style>
+    :root {
+      --desk: #e9e4d9;
+      --paper: #fdfbf4;
+      --paper-line: #d8d0bc;
+      --surface: #ffffff;
+      --surface-soft: #f3efe4;
+      --ink: #1f2937;
+      --ink-soft: #556275;
+      --border: #dfd6c1;
+      --navy: #1e3a5f;
+      --navy-dark: #132741;
+      --navy-soft: #e8eff7;
+      --red: #c8232c;
+      --red-soft: #fdecea;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --shadow: 0 10px 30px rgba(30, 41, 59, 0.1);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--desk);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 16px 14px 52px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      margin-bottom: 2px;
+    }
+
+    .topbar h1 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #dbeafe;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .btn-ghost-light {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Main Two-Tab Switcher */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 13px;
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.05);
+    }
+
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .main-tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.22);
+    }
+
+    .tab-pill-count {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+    }
+
+    .main-tab-btn:not(.active) .tab-pill-count {
+      background: var(--surface-soft);
+      color: var(--navy);
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    /* =========================================
+       TAB 1: REAL EXAM PAPER SHEET
+       ========================================= */
+    .exam-sheet {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid #d4cab2;
+      border-radius: 6px;
+      box-shadow: 0 14px 36px rgba(30, 41, 59, 0.14), 0 1px 0 #fff inset;
+      padding: 28px 34px 34px 72px;
+      overflow: hidden;
+    }
+
+    /* Left binding / sealing line (装订线) */
+    .binding-gutter {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 48px;
+      border-right: 1.5px dashed #b9ae95;
+      background: #f6f1e3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      padding: 24px 0;
+      color: #8c826c;
+      font-size: 11.5px;
+      letter-spacing: 0.25em;
+      writing-mode: vertical-rl;
+      user-select: none;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2px solid #2c3e50;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-title-block {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .sheet-kicker {
+      font-size: 12px;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .sheet-main-title {
+      font-family: "Songti SC", "SimSun", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: 0.04em;
+    }
+
+    .sheet-candidate-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .sheet-field {
+      border-bottom: 1px solid #9ca3af;
+      padding: 0 6px 1px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Handwritten Red-Pen Score Box */
+    .red-score-box {
+      position: relative;
+      border: 1.5px solid #2c3e50;
+      background: #fffdf7;
+      min-width: 148px;
+      border-radius: 4px;
+      text-align: center;
+      overflow: visible;
+    }
+
+    .red-score-head {
+      background: #f2ece0;
+      border-bottom: 1px solid #2c3e50;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      padding: 3px 10px;
+      letter-spacing: 0.12em;
+    }
+
+    .red-score-body {
+      padding: 8px 14px 10px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .handwritten-score {
+      font-family: "Bradley Hand", "Segoe Script", "Snell Roundhand", "Apple Chancery", "Comic Sans MS", "KaiTi", cursive;
+      font-size: 52px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--red);
+      line-height: 0.95;
+      transform: rotate(-7deg);
+      letter-spacing: -2px;
+      text-shadow: 0.5px 1px 0 rgba(200, 35, 44, 0.18);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+
+    .handwritten-max {
+      font-size: 20px;
+      font-weight: 600;
+      color: rgba(200, 35, 44, 0.72);
+    }
+
+    .pen-underline {
+      width: 96px;
+      height: 12px;
+      margin-top: -2px;
+      transform: rotate(-4deg);
+      display: block;
+    }
+
+    .red-tier-note {
+      font-family: "KaiTi", "STKaiti", "Bradley Hand", cursive;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red);
+      margin-top: 2px;
+    }
+
+    /* Exam Prompt Box */
+    .exam-directions {
+      background: #f7f3e7;
+      border: 1px solid #ded5be;
+      border-left: 3.5px solid #2c3e50;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 18px;
+    }
+
+    .exam-directions strong {
+      color: #111827;
+    }
+
+    /* Ruled Answer Sheet Paper */
+    .ruled-paper {
+      position: relative;
+      border: 1.5px solid #334155;
+      background-color: #fffef9;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 35px,
+        #dcd4c0 35px,
+        #dcd4c0 36px
+      );
+      background-position: 0 8px;
+      padding: 12px 22px 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 36px;
+      color: #1e293b;
+      min-height: 296px;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .ruled-paper p {
+      text-indent: 2em;
+      margin: 0;
+    }
+
+    .ruled-paper p.no-indent {
+      text-indent: 0;
+    }
+
+    /* Red-pen interactive annotations on the exam sheet */
+    .mark {
+      position: relative;
+      cursor: pointer;
+      padding: 1px 3px;
+      border-radius: 3px;
+      transition: background-color 0.15s ease;
+    }
+
+    .mark-major {
+      background: rgba(200, 35, 44, 0.11);
+      text-decoration: underline wavy var(--red);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.6px;
+    }
+
+    .mark-minor {
+      background: rgba(180, 83, 9, 0.11);
+      text-decoration: underline solid var(--amber);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.6px;
+    }
+
+    .mark-template {
+      background: rgba(109, 40, 217, 0.1);
+      text-decoration: underline dashed var(--purple);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.6px;
+    }
+
+    .mark:hover {
+      filter: brightness(0.95);
+    }
+
+    .mark-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      vertical-align: super;
+      margin-left: 3px;
+      margin-right: 2px;
+      line-height: 1;
+      text-indent: 0;
+      text-decoration: none;
+    }
+
+    .mark-major .mark-num { background: var(--red); }
+    .mark-minor .mark-num { background: var(--amber); }
+    .mark-template .mark-num { background: var(--purple); }
+
+    .sheet-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .sheet-comment-bar {
+      margin-top: 14px;
+      border: 1px dashed rgba(200, 35, 44, 0.45);
+      background: #fff7f6;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .red-comment-tag {
+      flex-shrink: 0;
+      font-family: "KaiTi", "STKaiti", serif;
+      font-weight: 700;
+      color: var(--red);
+      border: 1px solid rgba(200, 35, 44, 0.45);
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    /* =========================================
+       TAB 2: DIAGNOSIS & SUGGESTIONS
+       ========================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(30, 58, 95, 0.06);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .tier-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tier-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tier-cell {
+      background: var(--surface-soft);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-soft);
+      border: 1px solid transparent;
+    }
+
+    .tier-cell strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .tier-cell.active {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .tier-cell.active strong {
+      color: var(--navy);
+    }
+
+    .dim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+      gap: 10px;
+    }
+
+    .dim-item {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .dim-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+
+    .dim-name { font-weight: 600; }
+    .dim-val { font-weight: 700; color: var(--navy); }
+
+    .progress {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .issue-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 12px;
+    }
+
+    .issue-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .issue-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-major { background: var(--red-soft); color: var(--red); }
+    .badge-minor { background: var(--amber-soft); color: var(--amber); }
+    .badge-template { background: var(--purple-soft); color: var(--purple); }
+
+    .issue-diff {
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .orig-txt {
+      color: var(--red);
+      text-decoration: line-through;
+      margin-right: 6px;
+    }
+
+    .fix-txt {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .issue-reason {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Patterns */
+    .pattern-intro {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 14px;
+    }
+
+    .pattern-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pattern-card.memorized {
+      border-color: #86efac;
+      background: #f6fef9;
+    }
+
+    .pattern-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scene-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--navy-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .avoid-line {
+      font-size: 12px;
+      color: var(--ink-soft);
+      background: var(--surface-soft);
+      padding: 5px 9px;
+      border-radius: 7px;
+    }
+
+    .avoid-line span {
+      text-decoration: line-through;
+      color: var(--red);
+    }
+
+    .frame-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .slot {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .demo-line {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .demo-line strong {
+      color: var(--ink);
+    }
+
+    .pattern-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       ANCHORED FLOATING POPUP ABOVE TEXT
+       ========================================= */
+    .mark.active-mark {
+      box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.28);
+    }
+
+    .floating-popup {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 250;
+      display: none;
+      width: min(360px, calc(100vw - 24px));
+      background: #fffdf8;
+      border: 1.5px solid #d7ccb2;
+      border-top: 3.5px solid var(--red);
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2), 0 2px 6px rgba(15, 23, 42, 0.08);
+      flex-direction: column;
+      gap: 9px;
+      --arrow-x: 50%;
+    }
+
+    .floating-popup.open {
+      display: flex;
+      animation: popUpIn 0.14s ease-out;
+    }
+
+    @keyframes popUpIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating-popup.type-minor { border-top-color: var(--amber); }
+    .floating-popup.type-template { border-top-color: var(--purple); }
+
+    /* Pointer triangle pointing down to text */
+    .floating-popup::after {
+      content: "";
+      position: absolute;
+      left: var(--arrow-x);
+      bottom: -8px;
+      transform: translateX(-50%) rotate(45deg);
+      width: 13px;
+      height: 13px;
+      background: #fffdf8;
+      border-right: 1.5px solid #d7ccb2;
+      border-bottom: 1.5px solid #d7ccb2;
+    }
+
+    /* Flipped below text when near top edge */
+    .floating-popup.placed-below::after {
+      bottom: auto;
+      top: -8px;
+      border-right: none;
+      border-bottom: none;
+      border-left: 1.5px solid #d7ccb2;
+      border-top: 1.5px solid #d7ccb2;
+    }
+
+    .pop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pop-close-x {
+      border: none;
+      background: var(--surface-soft);
+      color: var(--ink-soft);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pop-close-x:hover {
+      background: var(--border);
+      color: var(--ink);
+    }
+
+    .pop-diff-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .pop-row-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .pop-reason {
+      font-size: 12px;
+      color: var(--ink-soft);
+      background: var(--surface-soft);
+      padding: 7px 9px;
+      border-radius: 7px;
+      line-height: 1.5;
+    }
+
+    .pop-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pop-foot .btn-primary,
+    .pop-foot .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    /* JSON Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 260;
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-box textarea {
+      width: 100%;
+      min-height: 210px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 10px 10px 44px;
+      }
+      .page {
+        gap: 10px;
+      }
+      .topbar {
+        padding: 14px 14px;
+        border-radius: 12px;
+        gap: 10px;
+      }
+      .topbar h1 {
+        font-size: 17px;
+      }
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .seg-control {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .seg-btn {
+        padding: 7px 6px;
+        font-size: 12px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .btn-ghost-light {
+        padding: 7px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .main-tabs {
+        padding: 4px;
+        gap: 4px;
+        border-radius: 11px;
+      }
+      .main-tab-btn {
+        font-size: 13px;
+        padding: 9px 6px;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .tab-pill-count {
+        font-size: 10.5px;
+        padding: 1px 6px;
+      }
+      .exam-sheet {
+        padding: 16px 14px 18px;
+        border-radius: 10px;
+      }
+      .binding-gutter {
+        display: none;
+      }
+      .sheet-header {
+        flex-direction: column;
+        gap: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+      }
+      .sheet-title-block {
+        min-width: 0;
+        width: 100%;
+      }
+      .sheet-main-title {
+        font-size: 18px;
+      }
+      .sheet-candidate-row {
+        gap: 8px 12px;
+        margin-top: 8px;
+        font-size: 12px;
+      }
+      .red-score-box {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        overflow: hidden;
+      }
+      .red-score-head {
+        border-bottom: none;
+        border-right: 1px solid #2c3e50;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        writing-mode: horizontal-tb;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+      .red-score-body {
+        flex: 1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 14px;
+        gap: 10px;
+      }
+      .handwritten-score {
+        font-size: 38px;
+      }
+      .handwritten-max {
+        font-size: 16px;
+      }
+      .pen-underline {
+        display: none;
+      }
+      .red-tier-note {
+        margin-top: 0;
+        font-size: 13px;
+        text-align: right;
+      }
+      .exam-directions {
+        padding: 9px 11px;
+        font-size: 12.5px;
+        margin-bottom: 12px;
+      }
+      .ruled-paper {
+        padding: 8px 12px 14px;
+        font-size: 14.5px;
+        line-height: 32px;
+        min-height: 220px;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          #dcd4c0 31px,
+          #dcd4c0 32px
+        );
+        background-position: 0 7px;
+      }
+      .ruled-paper p {
+        text-indent: 1.5em;
+      }
+      .sheet-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .legend {
+        gap: 8px 12px;
+        font-size: 11.5px;
+      }
+      #goToDiagBtn {
+        width: 100%;
+        padding: 9px 12px;
+        text-align: center;
+      }
+      .sheet-comment-bar {
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      .card {
+        padding: 14px;
+        border-radius: 12px;
+      }
+      .section-title {
+        font-size: 15px;
+      }
+      .tier-track {
+        gap: 4px;
+      }
+      .tier-cell {
+        padding: 6px 2px;
+        font-size: 10.5px;
+        border-radius: 7px;
+      }
+      .tier-cell strong {
+        font-size: 11px;
+      }
+      .dim-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .dim-item {
+        padding: 9px 10px;
+      }
+      .dim-head {
+        font-size: 11.5px;
+        gap: 4px;
+      }
+      .issue-list,
+      .pattern-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .issue-card,
+      .pattern-card {
+        padding: 12px;
+      }
+      .frame-box {
+        font-size: 13.5px;
+        padding: 9px 10px;
+      }
+      .floating-popup {
+        padding: 12px;
+        gap: 8px;
+      }
+      .pop-foot {
+        gap: 6px;
+      }
+      .pop-foot button {
+        flex: 1;
+        text-align: center;
+      }
+      .modal-box {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <div class="brand-eyebrow">POSTGRADUATE ENGLISH WRITING REVIEW</div>
+        <h1>考研英语作文批改报告</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="seg-control" role="tablist" aria-label="示例切换">
+          <button class="seg-btn active" type="button" data-sample="essayB">英语一 · 大作文</button>
+          <button class="seg-btn" type="button" data-sample="essayA">英语一 · 小作文</button>
+        </div>
+        <button id="openJsonBtn" class="btn-ghost-light" type="button">导入批改 JSON</button>
+      </div>
+    </header>
+
+    <!-- Main 2-Tab Navigation -->
+    <nav class="main-tabs" aria-label="视图切换">
+      <button class="main-tab-btn active" type="button" data-view="paper">
+        阅卷试卷
+        <span class="tab-pill-count" id="tabPaperBadge">14/20</span>
+      </button>
+      <button class="main-tab-btn" type="button" data-view="diagnosis">
+        诊断与修改建议
+        <span class="tab-pill-count" id="tabDiagBadge">4处诊断</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: EXAM PAPER VIEW -->
+    <section id="view-paper" class="tab-view active">
+      <article class="exam-sheet">
+        <div class="binding-gutter" aria-hidden="true">
+          <span>密 封 装 订 线</span>
+          <span>答 题 请 勿 超 过 此 线</span>
+        </div>
+
+        <div class="sheet-header">
+          <div class="sheet-title-block">
+            <div class="sheet-kicker">全国硕士研究生招生考试 · 主观题模拟阅卷</div>
+            <h2 class="sheet-main-title" id="sheetTitle">英语（一）写作答题卡 · Part B</h2>
+            <div class="sheet-candidate-row">
+              <span>题型：<span class="sheet-field" id="sheetSectionField">B节大作文</span></span>
+              <span>词数：<span class="sheet-field" id="sheetWordField">176 词</span></span>
+              <span>字数核查：<span class="sheet-field" id="sheetDeductField">达标（不扣分）</span></span>
+            </div>
+          </div>
+
+          <div class="red-score-box" aria-label="手写红笔得分">
+            <div class="red-score-head">评 卷 得 分</div>
+            <div class="red-score-body">
+              <div class="handwritten-score">
+                <span id="scoreNum">14</span><span class="handwritten-max" id="scoreMax">/20</span>
+              </div>
+              <svg class="pen-underline" viewBox="0 0 110 14" fill="none" aria-hidden="true">
+                <path d="M4 5 C34 2, 74 2, 106 5" stroke="#c8232c" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M12 10 C42 8, 72 8, 98 11" stroke="#c8232c" stroke-width="1.8" stroke-linecap="round" opacity="0.85" />
+              </svg>
+              <div class="red-tier-note" id="tierBadge">第四档（13-16分）</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-directions" id="promptBox"></div>
+
+        <div class="ruled-paper" id="essayPaper"></div>
+
+        <div class="sheet-footer">
+          <div class="legend">
+            <span class="legend-item"><i class="legend-dot" style="background:var(--red);"></i>低级硬伤（点击弹建议）</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--amber);"></i>轻微瑕疵</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--purple);"></i>模板套话预警</span>
+          </div>
+          <button id="goToDiagBtn" class="btn-sm" type="button">查看全部诊断与句式替换库 →</button>
+        </div>
+
+        <div class="sheet-comment-bar">
+          <span class="red-comment-tag">阅卷总评</span>
+          <span id="summaryBanner"></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: ALL DIAGNOSIS & SUGGESTIONS -->
+    <section id="view-diagnosis" class="tab-view">
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">五档定位与分维评估</h2>
+          <span style="font-size:12.5px;color:var(--ink-soft);" id="deductNote">字数扣分：0 分</span>
+        </div>
+        <div class="tier-bar-header">
+          <span id="examTypeLabel">英语一 · B节大作文（20分制）</span>
+          <span id="wordMeta">词数 176 词 · 符合 160-200 词要求</span>
+        </div>
+        <div class="tier-track" id="tierTrack"></div>
+        <div class="dim-grid" id="dimGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">全部扣分诊断与修改建议</h2>
+          <span style="font-size:12px;color:var(--ink-soft);" id="issueCountLabel">共 0 处</span>
+        </div>
+        <div class="filter-row" id="filterRow">
+          <button class="pill active" type="button" data-filter="all">全部</button>
+          <button class="pill" type="button" data-filter="major">低级硬伤</button>
+          <button class="pill" type="button" data-filter="minor">轻微瑕疵</button>
+          <button class="pill" type="button" data-filter="template">模板预警</button>
+        </div>
+        <div class="issue-list" id="issueList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">通用好记 · 不重样句式替换库</h2>
+          <span class="scene-tag" id="memProgress">已背熟 0 / 0</span>
+        </div>
+        <p class="pattern-intro">
+          不堆生僻词、不写绕口长难句，避开阅卷老师审美疲劳的常见套话，用简单自然、换主题即可直接套用的短句架子稳步提分。
+        </p>
+        <div class="pattern-grid" id="patternGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Anchored Floating Popup Above Clicked Text -->
+  <div class="floating-popup" id="issuePopover" role="dialog" aria-hidden="true" aria-label="批注修改建议">
+    <div class="pop-head">
+      <span class="badge" id="popBadge">低级硬伤</span>
+      <button id="closePopBtn" class="pop-close-x" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="pop-diff-box">
+      <div>
+        <span class="pop-row-label">原稿：</span><span class="orig-txt" id="popOrig"></span>
+      </div>
+      <div>
+        <span class="pop-row-label">建议：</span><span class="fix-txt" id="popFix"></span>
+      </div>
+    </div>
+    <div class="pop-reason" id="popReason"></div>
+    <div class="pop-foot">
+      <button id="popCopyBtn" class="btn-primary" type="button">复制改法</button>
+      <button id="popAllBtn" class="btn-sm" type="button">查看全部诊断</button>
+    </div>
+  </div>
+
+  <!-- JSON Import Modal -->
+  <div class="modal-mask" id="jsonModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="section-head" style="margin-bottom:0;">
+        <h3 class="section-title">复用此模板：导入或复制批改 JSON</h3>
+        <button id="closeModalBtn" class="btn-sm" type="button">关闭</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-soft);">
+        直接修改下方 JSON 数据（或让 Agent 按相同字段输出新批改结果）并点击“应用到页面”，即可复用整套试卷与诊断模板。
+      </p>
+      <textarea id="jsonInput"></textarea>
+      <div class="modal-actions">
+        <button id="copyJsonBtn" class="btn-sm" type="button">复制当前 JSON</button>
+        <button id="applyJsonBtn" class="btn-primary" type="button">应用到页面</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SAMPLES = {
+        essayB: {
+          sheetTitle: "英语（一）写作答题卡 · Part B",
+          sectionShort: "B节大作文",
+          examLabel: "英语一 · B节大作文（20分制）",
+          score: 14,
+          maxScore: 20,
+          tierIndex: 3,
+          tierName: "第四档（13-16分）",
+          tiers: [
+            { name: "第一档", range: "1-4" },
+            { name: "第二档", range: "5-8" },
+            { name: "第三档", range: "9-12" },
+            { name: "第四档", range: "13-16" },
+            { name: "第五档", range: "17-20" }
+          ],
+          wordCount: 176,
+          wordStatus: "符合 160-200 词要求",
+          deductShort: "达标（0分）",
+          deductNote: "字数扣分：0 分",
+          summary: "立意切题且三段结构完整，已稳入第四档；但首尾套话痕迹明显，且存在 2 处主谓一致与词性硬伤，修正后可冲 16-17 分。",
+          dimensions: [
+            { name: "切题与要点", score: 85, label: "完整切题" },
+            { name: "结构与衔接", score: 78, label: "层次较清" },
+            { name: "语言准确性", score: 68, label: "2处硬伤" },
+            { name: "去模板原创度", score: 65, label: "首尾偏套" }
+          ],
+          prompt: "Directions: Write an essay of 160-200 words based on the drawing (two friends staring at phones at a dinner table). Describe the picture, interpret its meaning, and give your comments.",
+          paragraphs: [
+            {
+              noIndent: false,
+              segments: [
+                { text: "As is vividly depicted in the cartoon, ", issueId: "b1" },
+                { text: "two young friends sit at the same dinner table, yet both stare at their phones without talking. The drawing reminds us that digital convenience can quietly weaken real-life bonds." }
+              ]
+            },
+            {
+              noIndent: false,
+              segments: [
+                { text: "There are two main reasons behind this phenomenon. First, smartphones " },
+                { text: "brings", issueId: "b2" },
+                { text: " instant entertainment that feels easier than keeping a real conversation going. Second, many people feel anxious when they miss online messages, so checking screens becomes an " },
+                { text: "unconsciously", issueId: "b3" },
+                { text: " habit even during meals." }
+              ]
+            },
+            {
+              noIndent: false,
+              segments: [
+                { text: "In conclusion, we should take effective measures to solve this problem. ", issueId: "b4" },
+                { text: "Putting phones aside during family dinners or gatherings is a practical first step. When we look up from screens, real warmth returns naturally." }
+              ]
+            }
+          ],
+          issues: [
+            {
+              id: "b1",
+              type: "template",
+              orig: "As is vividly depicted in the cartoon,",
+              fix: "The picture captures a familiar scene:",
+              reason: "高频“烂大街”开篇套话，阅卷老师视觉疲劳，换成朴实直入画面的句式更显自然原创。"
+            },
+            {
+              id: "b2",
+              type: "major",
+              orig: "smartphones brings",
+              fix: "smartphones bring",
+              reason: "主谓不一致属于低级语法硬伤，会直接拉低语言档次并削弱高分可信度。"
+            },
+            {
+              id: "b3",
+              type: "major",
+              orig: "an unconsciously habit",
+              fix: "an unconscious habit",
+              reason: "修饰名词 habit 须用形容词 unconscious，副词误用为明显词性硬伤。"
+            },
+            {
+              id: "b4",
+              type: "template",
+              orig: "In conclusion, we should take effective measures to solve this problem.",
+              fix: "Change rarely happens overnight, yet starting with phone-free meals is enough to bring people closer.",
+              reason: "空泛万能结尾句，信息量几乎为零；建议直接落地到具体行动与结果。"
+            }
+          ],
+          patterns: [
+            {
+              id: "p1",
+              scene: "开篇引出图画 / 现象",
+              avoid: "As is vividly depicted in the cartoon...",
+              frameHtml: 'The picture captures a familiar scene: <span class="slot">画面动作</span>, which points straight to <span class="slot">核心主题</span>.',
+              framePlain: "The picture captures a familiar scene: [画面动作], which points straight to [核心主题].",
+              demo: "The picture captures a familiar scene: friends staring at phones across a table, which points straight to our fading face-to-face connection."
+            },
+            {
+              id: "p2",
+              scene: "引出原因 / 背后心理",
+              avoid: "There are several reasons accounting for this phenomenon...",
+              frameHtml: 'Behind this trend sits a simple reality: <span class="slot">核心动因</span>, and that is why <span class="slot">常见结果</span>.',
+              framePlain: "Behind this trend sits a simple reality: [核心动因], and that is why [常见结果].",
+              demo: "Behind this trend sits a simple reality: scrolling takes less effort than talking, and that is why silence fills so many tables."
+            },
+            {
+              id: "p3",
+              scene: "联系生活举例论证",
+              avoid: "Take ... as a typical example / With the rapid development of...",
+              frameHtml: 'Look around daily life, and <span class="slot">常见群体或场景</span> makes the point clear: when <span class="slot">条件</span>, <span class="slot">结果</span> soon follows.',
+              framePlain: "Look around daily life, and [常见群体或场景] makes the point clear: when [条件], [结果] soon follows.",
+              demo: "Look around daily life, and family dinners make the point clear: when screens stay on, genuine talk soon fades away."
+            },
+            {
+              id: "p4",
+              scene: "务实自然收尾 / 提建议",
+              avoid: "In conclusion, we should take effective measures to...",
+              frameHtml: 'Change rarely happens overnight, yet starting with <span class="slot">具体小行动</span> is enough to turn <span class="slot">现状</span> into <span class="slot">理想结果</span>.',
+              framePlain: "Change rarely happens overnight, yet starting with [具体小行动] is enough to turn [现状] into [理想结果].",
+              demo: "Change rarely happens overnight, yet starting with phone-free dinners is enough to turn distant tables into warm gatherings."
+            }
+          ]
+        },
+
+        essayA: {
+          sheetTitle: "英语（一）写作答题卡 · Part A",
+          sectionShort: "A节小作文",
+          examLabel: "英语一 · A节小作文（10分制）",
+          score: 7,
+          maxScore: 10,
+          tierIndex: 3,
+          tierName: "第四档（7-8分）",
+          tiers: [
+            { name: "第一档", range: "1-2" },
+            { name: "第二档", range: "3-4" },
+            { name: "第三档", range: "5-6" },
+            { name: "第四档", range: "7-8" },
+            { name: "第五档", range: "9-10" }
+          ],
+          wordCount: 108,
+          wordStatus: "符合约 100 词要求",
+          deductShort: "达标（0分）",
+          deductNote: "格式与字数扣分：0 分",
+          summary: "格式规范、信息要点齐全，语气基本得体；但开头结尾均为最常见的模板句，且有一处介词搭配小错，替换为更自然的通用表达可冲 8-9 分。",
+          dimensions: [
+            { name: "要点覆盖", score: 90, label: "要点齐全" },
+            { name: "格式与语域", score: 85, label: "正式得体" },
+            { name: "语言准确性", score: 75, label: "1处小错" },
+            { name: "表达自然度", score: 68, label: "略显套板" }
+          ],
+          prompt: "Directions: Write an email of about 100 words to Prof. Smith inviting him to serve as a judge for the campus English Speech Contest, including time, venue, and expectations.",
+          paragraphs: [
+            { noIndent: true, segments: [{ text: "Dear Prof. Smith," }] },
+            {
+              noIndent: false,
+              segments: [
+                { text: "I am writing this letter to invite you to ", issueId: "a1" },
+                { text: "serve as a judge for our annual English Speech Contest. The event will be held at 2:00 p.m. next Friday in the Student Activity Center." }
+              ]
+            },
+            {
+              noIndent: false,
+              segments: [
+                { text: "Around twenty finalists will deliver speeches on campus life. With your rich experience " },
+                { text: "on", issueId: "a2" },
+                { text: " public speaking, your feedback will be truly valuable to the contestants." }
+              ]
+            },
+            {
+              noIndent: false,
+              segments: [
+                { text: "I am looking forward to your early reply.", issueId: "a3" }
+              ]
+            },
+            { noIndent: true, segments: [{ text: "Yours sincerely," }] },
+            { noIndent: true, segments: [{ text: "Li Ming" }] }
+          ],
+          issues: [
+            {
+              id: "a1",
+              type: "template",
+              orig: "I am writing this letter to invite you to",
+              fix: "Our Student Union is hosting an event, and I am reaching out to invite you to",
+              reason: "I am writing this letter to... 出现率极高，稍微交代背景再引出邀请更自然，且避免干瘪。"
+            },
+            {
+              id: "a2",
+              type: "minor",
+              orig: "experience on public speaking",
+              fix: "experience in public speaking",
+              reason: "表示“在某领域的经验”固定搭配为 experience in，介词误用属轻微瑕疵。"
+            },
+            {
+              id: "a3",
+              type: "template",
+              orig: "I am looking forward to your early reply.",
+              fix: "Thanks for sparing a moment for this, and please let me know at your convenience if next Friday works for you.",
+              reason: "收尾套话过于生硬，对教授/长辈用 at your convenience 语域更礼貌得体。"
+            }
+          ],
+          patterns: [
+            {
+              id: "pa1",
+              scene: "小作文开篇（邀请 / 咨询 / 建议通用）",
+              avoid: "I am writing this letter to...",
+              frameHtml: 'Word reached me about <span class="slot">相关背景或活动</span>, so I am reaching out to <span class="slot">写信目的</span>.',
+              framePlain: "Word reached me about [相关背景或活动], so I am reaching out to [写信目的].",
+              demo: "Our school is holding its annual speech contest, so I am reaching out to invite you to join the judging panel."
+            },
+            {
+              id: "pa2",
+              scene: "小作文说明理由 / 价值",
+              avoid: "It is very important / helpful for us...",
+              frameHtml: 'With your background in <span class="slot">对方专长</span>, your <span class="slot">建议或参与</span> will make a real difference to <span class="slot">受益对象</span>.',
+              framePlain: "With your background in [对方专长], your [建议或参与] will make a real difference to [受益对象].",
+              demo: "With your background in public speaking, your comments will make a real difference to our student speakers."
+            },
+            {
+              id: "pa3",
+              scene: "小作文礼貌收尾（公务 / 师长通用）",
+              avoid: "I am looking forward to your early reply.",
+              frameHtml: 'Thanks for sparing a moment for this, and please let me know at your convenience if <span class="slot">后续确认事项</span>.',
+              framePlain: "Thanks for sparing a moment for this, and please let me know at your convenience if [后续确认事项].",
+              demo: "Thanks for sparing a moment for this, and please let me know at your convenience if next Friday works for you."
+            }
+          ]
+        }
+      };
+
+      const INITIAL_REPORT = null;
+      let currentData = INITIAL_REPORT ? JSON.parse(JSON.stringify(INITIAL_REPORT)) : JSON.parse(JSON.stringify(SAMPLES.essayB));
+      let currentView = "paper";
+      let currentFilter = "all";
+      let activePopFix = "";
+      let activeMarkEl = null;
+      let activeIssueId = null;
+      let memorizedSet = new Set();
+
+      try {
+        const saved = JSON.parse(localStorage.getItem("ky_memorized_patterns") || "[]");
+        if (Array.isArray(saved)) memorizedSet = new Set(saved);
+      } catch (e) {
+        memorizedSet = new Set();
+      }
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast("已复制到剪贴板"))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        showToast(ok ? "已复制到剪贴板" : "复制受限，请手动选择复制");
+      }
+
+      function saveMemorized() {
+        try {
+          localStorage.setItem("ky_memorized_patterns", JSON.stringify(Array.from(memorizedSet)));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, "&#39;");
+      }
+
+      function typeMeta(type) {
+        if (type === "major") return { label: "低级硬伤", cls: "badge-major", markCls: "mark-major", popCls: "type-major" };
+        if (type === "minor") return { label: "轻微瑕疵", cls: "badge-minor", markCls: "mark-minor", popCls: "type-minor" };
+        return { label: "模板预警", cls: "badge-template", markCls: "mark-template", popCls: "type-template" };
+      }
+
+      function switchView(view) {
+        currentView = view;
+        closeIssuePopover();
+        document.querySelectorAll(".main-tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-view") === view);
+        });
+        document.getElementById("view-paper").classList.toggle("active", view === "paper");
+        document.getElementById("view-diagnosis").classList.toggle("active", view === "diagnosis");
+      }
+
+      function positionPopup(anchorEl) {
+        const pop = document.getElementById("issuePopover");
+        if (!anchorEl || !pop.classList.contains("open")) return;
+
+        pop.classList.remove("placed-below");
+        const rect = anchorEl.getBoundingClientRect();
+        const popW = pop.offsetWidth;
+        const popH = pop.offsetHeight;
+        const margin = 12;
+        const gap = 11;
+
+        const centerX = rect.left + rect.width / 2;
+        let left = centerX - popW / 2;
+        left = Math.max(margin, Math.min(window.innerWidth - popW - margin, left));
+
+        let top;
+        if (rect.top - popH - gap >= 8) {
+          top = rect.top + window.scrollY - popH - gap;
+        } else {
+          top = rect.bottom + window.scrollY + gap;
+          pop.classList.add("placed-below");
+        }
+
+        const arrowX = Math.max(18, Math.min(popW - 18, centerX - left));
+        pop.style.left = `${left + window.scrollX}px`;
+        pop.style.top = `${top}px`;
+        pop.style.setProperty("--arrow-x", `${arrowX}px`);
+      }
+
+      function openIssuePopover(issueId, anchorEl) {
+        if (activeIssueId === issueId && activeMarkEl === anchorEl) {
+          closeIssuePopover();
+          return;
+        }
+        const item = (currentData.issues || []).find(i => i.id === issueId);
+        if (!item) return;
+
+        if (activeMarkEl) activeMarkEl.classList.remove("active-mark");
+        activeMarkEl = anchorEl;
+        activeIssueId = issueId;
+        if (activeMarkEl) activeMarkEl.classList.add("active-mark");
+
+        const meta = typeMeta(item.type);
+        const pop = document.getElementById("issuePopover");
+        pop.className = `floating-popup ${meta.popCls} open`;
+
+        const badge = document.getElementById("popBadge");
+        badge.className = `badge ${meta.cls}`;
+        badge.textContent = meta.label;
+
+        document.getElementById("popOrig").textContent = item.orig;
+        document.getElementById("popFix").textContent = item.fix;
+        document.getElementById("popReason").textContent = item.reason;
+        activePopFix = item.fix;
+
+        pop.setAttribute("aria-hidden", "false");
+        positionPopup(anchorEl);
+      }
+
+      function closeIssuePopover() {
+        const pop = document.getElementById("issuePopover");
+        pop.classList.remove("open", "placed-below");
+        pop.setAttribute("aria-hidden", "true");
+        if (activeMarkEl) activeMarkEl.classList.remove("active-mark");
+        activeMarkEl = null;
+        activeIssueId = null;
+      }
+
+      function renderAll() {
+        const d = currentData;
+        document.getElementById("tabPaperBadge").textContent = `${d.score}/${d.maxScore}`;
+        document.getElementById("tabDiagBadge").textContent = `${(d.issues || []).length}处诊断`;
+
+        // Sheet header & handwritten score
+        document.getElementById("sheetTitle").textContent = d.sheetTitle || d.examLabel;
+        document.getElementById("sheetSectionField").textContent = d.sectionShort || d.examLabel;
+        document.getElementById("sheetWordField").textContent = `${d.wordCount} 词`;
+        document.getElementById("sheetDeductField").textContent = d.deductShort || d.deductNote;
+        document.getElementById("scoreNum").textContent = String(d.score);
+        document.getElementById("scoreMax").textContent = `/${d.maxScore}`;
+        document.getElementById("tierBadge").textContent = d.tierName;
+        document.getElementById("summaryBanner").textContent = d.summary;
+        document.getElementById("promptBox").innerHTML = `<strong>试题要求：</strong>${escapeHtml(d.prompt)}`;
+
+        // Ruled essay paper with numbered clickable marks
+        const issueIndexMap = {};
+        const issueMap = {};
+        (d.issues || []).forEach((item, idx) => {
+          issueMap[item.id] = item;
+          issueIndexMap[item.id] = idx + 1;
+        });
+
+        const essayPaper = document.getElementById("essayPaper");
+        essayPaper.innerHTML = (d.paragraphs || []).map(para => {
+          const inner = (para.segments || []).map(seg => {
+            if (!seg.issueId || !issueMap[seg.issueId]) {
+              return escapeHtml(seg.text);
+            }
+            const meta = typeMeta(issueMap[seg.issueId].type);
+            const num = issueIndexMap[seg.issueId];
+            return `<span class="mark ${meta.markCls}" data-issue="${escapeAttr(seg.issueId)}" title="点击弹出修改建议">${escapeHtml(seg.text)}<sup class="mark-num">${num}</sup></span>`;
+          }).join("");
+          return `<p class="${para.noIndent ? "no-indent" : ""}">${inner}</p>`;
+        }).join("");
+
+        essayPaper.querySelectorAll(".mark").forEach(el => {
+          el.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openIssuePopover(el.getAttribute("data-issue"), el);
+          });
+        });
+
+        // Tab 2 overview
+        document.getElementById("examTypeLabel").textContent = d.examLabel;
+        document.getElementById("wordMeta").textContent = `词数 ${d.wordCount} 词 · ${d.wordStatus}`;
+        document.getElementById("deductNote").textContent = d.deductNote;
+
+        document.getElementById("tierTrack").innerHTML = (d.tiers || []).map((t, idx) => `
+          <div class="tier-cell ${idx === d.tierIndex ? "active" : ""}">
+            <strong>${escapeHtml(t.name)}</strong>
+            <span>${escapeHtml(t.range)}分</span>
+          </div>
+        `).join("");
+
+        document.getElementById("dimGrid").innerHTML = (d.dimensions || []).map(dim => `
+          <div class="dim-item">
+            <div class="dim-head">
+              <span class="dim-name">${escapeHtml(dim.name)}</span>
+              <span class="dim-val">${escapeHtml(dim.label)}</span>
+            </div>
+            <div class="progress">
+              <div class="progress-fill" style="width:${Math.max(0, Math.min(100, dim.score))}%"></div>
+            </div>
+          </div>
+        `).join("");
+
+        renderIssues();
+        renderPatterns();
+      }
+
+      function renderIssues() {
+        const all = currentData.issues || [];
+        const list = all.filter(item => currentFilter === "all" || item.type === currentFilter);
+        document.getElementById("issueCountLabel").textContent = `显示 ${list.length} / ${all.length} 处`;
+
+        const container = document.getElementById("issueList");
+        if (!list.length) {
+          container.innerHTML = `<div style="text-align:center;padding:24px;color:var(--ink-soft);font-size:13px;">当前筛选下暂无问题项</div>`;
+          return;
+        }
+
+        container.innerHTML = list.map((item, idx) => {
+          const meta = typeMeta(item.type);
+          const origIndex = all.findIndex(x => x.id === item.id) + 1;
+          return `
+            <div class="issue-card">
+              <div class="issue-top">
+                <span class="badge ${meta.cls}">#${origIndex} · ${meta.label}</span>
+                <button class="btn-sm copy-fix-btn" type="button" data-fix="${escapeAttr(item.fix)}">复制改法</button>
+              </div>
+              <div class="issue-diff">
+                <span class="orig-txt">${escapeHtml(item.orig)}</span>
+                <span class="fix-txt">→ ${escapeHtml(item.fix)}</span>
+              </div>
+              <div class="issue-reason">${escapeHtml(item.reason)}</div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".copy-fix-btn").forEach(btn => {
+          btn.addEventListener("click", () => copyText(btn.getAttribute("data-fix") || ""));
+        });
+      }
+
+      function renderPatterns() {
+        const patterns = currentData.patterns || [];
+        const grid = document.getElementById("patternGrid");
+        let doneCount = 0;
+
+        grid.innerHTML = patterns.map(p => {
+          const isDone = memorizedSet.has(p.id);
+          if (isDone) doneCount += 1;
+          return `
+            <div class="pattern-card ${isDone ? "memorized" : ""}">
+              <div class="pattern-head">
+                <span class="scene-tag">${escapeHtml(p.scene)}</span>
+                <button class="btn-sm copy-pat-btn" type="button" data-plain="${escapeAttr(p.framePlain)}">复制句式</button>
+              </div>
+              <div class="avoid-line">避开常见套话：<span>${escapeHtml(p.avoid)}</span></div>
+              <div class="frame-box">${p.frameHtml}</div>
+              <div class="demo-line"><strong>本篇套用：</strong>${escapeHtml(p.demo)}</div>
+              <div class="pattern-foot">
+                <label class="check-label">
+                  <input type="checkbox" class="mem-chk" data-pid="${escapeAttr(p.id)}" ${isDone ? "checked" : ""} />
+                  已记住这个架子
+                </label>
+                <button class="btn-sm copy-demo-btn" type="button" data-demo="${escapeAttr(p.demo)}">复制例句</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("memProgress").textContent = `已背熟 ${doneCount} / ${patterns.length}`;
+
+        grid.querySelectorAll(".copy-pat-btn").forEach(btn => {
+          btn.addEventListener("click", () => copyText(btn.getAttribute("data-plain") || ""));
+        });
+        grid.querySelectorAll(".copy-demo-btn").forEach(btn => {
+          btn.addEventListener("click", () => copyText(btn.getAttribute("data-demo") || ""));
+        });
+        grid.querySelectorAll(".mem-chk").forEach(chk => {
+          chk.addEventListener("change", () => {
+            const pid = chk.getAttribute("data-pid");
+            if (chk.checked) memorizedSet.add(pid);
+            else memorizedSet.delete(pid);
+            saveMemorized();
+            renderPatterns();
+          });
+        });
+      }
+
+      // Event bindings
+      document.querySelectorAll(".main-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+      });
+
+      document.getElementById("goToDiagBtn").addEventListener("click", () => switchView("diagnosis"));
+
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-sample");
+          if (!SAMPLES[key]) return;
+          currentData = JSON.parse(JSON.stringify(SAMPLES[key]));
+          currentFilter = "all";
+          closeIssuePopover();
+          document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+          document.querySelectorAll("#filterRow .pill").forEach(p => {
+            p.classList.toggle("active", p.getAttribute("data-filter") === "all");
+          });
+          renderAll();
+          showToast(key === "essayB" ? "已切换至大作文试卷" : "已切换至小作文试卷");
+        });
+      });
+
+      document.querySelectorAll("#filterRow .pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          currentFilter = pill.getAttribute("data-filter");
+          document.querySelectorAll("#filterRow .pill").forEach(p => p.classList.toggle("active", p === pill));
+          renderIssues();
+        });
+      });
+
+      // Anchored popup controls
+      document.getElementById("closePopBtn").addEventListener("click", closeIssuePopover);
+      document.addEventListener("click", (e) => {
+        const pop = document.getElementById("issuePopover");
+        if (!pop.classList.contains("open")) return;
+        if (!pop.contains(e.target) && !e.target.closest(".mark")) {
+          closeIssuePopover();
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (activeMarkEl) positionPopup(activeMarkEl);
+      });
+      document.getElementById("popCopyBtn").addEventListener("click", () => copyText(activePopFix));
+      document.getElementById("popAllBtn").addEventListener("click", () => {
+        closeIssuePopover();
+        switchView("diagnosis");
+      });
+
+      // JSON Modal controls
+      const jsonModal = document.getElementById("jsonModal");
+      const jsonInput = document.getElementById("jsonInput");
+      document.getElementById("openJsonBtn").addEventListener("click", () => {
+        jsonInput.value = JSON.stringify(currentData, null, 2);
+        jsonModal.classList.add("open");
+        jsonModal.setAttribute("aria-hidden", "false");
+      });
+
+      function closeModal() {
+        jsonModal.classList.remove("open");
+        jsonModal.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      jsonModal.addEventListener("click", (e) => {
+        if (e.target === jsonModal) closeModal();
+      });
+      document.getElementById("copyJsonBtn").addEventListener("click", () => copyText(jsonInput.value));
+      document.getElementById("applyJsonBtn").addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(jsonInput.value);
+          if (!parsed || typeof parsed.score === "undefined" || !Array.isArray(parsed.paragraphs)) {
+            showToast("JSON 缺少必要字段（如 score / paragraphs）");
+            return;
+          }
+          currentData = parsed;
+          currentFilter = "all";
+          closeIssuePopover();
+          renderAll();
+          closeModal();
+          showToast("已应用自定义批改数据");
+        } catch (err) {
+          showToast("JSON 格式有误，请检查括号与引号");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeIssuePopover();
+          closeModal();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
