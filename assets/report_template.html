@@ -1240,10 +1240,7 @@
         <h1>考研英语作文批改报告</h1>
       </div>
       <div class="topbar-actions">
-        <div class="seg-control" role="tablist" aria-label="示例切换">
-          <button class="seg-btn active" type="button" data-sample="essayB">英语一 · 大作文</button>
-          <button class="seg-btn" type="button" data-sample="essayA">英语一 · 小作文</button>
-        </div>
+        <div class="seg-control" id="essaySwitcher" role="tablist" aria-label="作文切换"></div>
         <button id="openJsonBtn" class="btn-ghost-light" type="button">导入批改 JSON</button>
       </div>
     </header>
@@ -1401,6 +1398,7 @@
     (function () {
       const SAMPLES = {
         essayB: {
+          tabLabel: "英语一 · 大作文",
           sheetTitle: "英语（一）写作答题卡 · Part B",
           sectionShort: "B节大作文",
           examLabel: "英语一 · B节大作文（20分制）",
@@ -1520,6 +1518,7 @@
         },
 
         essayA: {
+          tabLabel: "英语一 · 小作文",
           sheetTitle: "英语（一）写作答题卡 · Part A",
           sectionShort: "A节小作文",
           examLabel: "英语一 · A节小作文（10分制）",
@@ -1625,7 +1624,18 @@
       };
 
       const INITIAL_REPORT = null;
-      let currentData = INITIAL_REPORT ? JSON.parse(JSON.stringify(INITIAL_REPORT)) : JSON.parse(JSON.stringify(SAMPLES.essayB));
+      function normalizeReports(raw) {
+        if (!raw) return [JSON.parse(JSON.stringify(SAMPLES.essayB)), JSON.parse(JSON.stringify(SAMPLES.essayA))];
+        if (Array.isArray(raw)) {
+          const valid = raw.filter(item => item && typeof item === "object");
+          return valid.length ? JSON.parse(JSON.stringify(valid)) : [JSON.parse(JSON.stringify(SAMPLES.essayB))];
+        }
+        return [JSON.parse(JSON.stringify(raw))];
+      }
+
+      let reportList = normalizeReports(INITIAL_REPORT);
+      let currentReportIndex = 0;
+      let currentData = reportList[0];
       let currentView = "paper";
       let currentFilter = "all";
       let activePopFix = "";
@@ -1934,21 +1944,37 @@
 
       document.getElementById("goToDiagBtn").addEventListener("click", () => switchView("diagnosis"));
 
-      document.querySelectorAll(".seg-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-sample");
-          if (!SAMPLES[key]) return;
-          currentData = JSON.parse(JSON.stringify(SAMPLES[key]));
-          currentFilter = "all";
-          closeIssuePopover();
-          document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
-          document.querySelectorAll("#filterRow .pill").forEach(p => {
-            p.classList.toggle("active", p.getAttribute("data-filter") === "all");
+      function renderSwitcher() {
+        const switcher = document.getElementById("essaySwitcher");
+        if (!switcher) return;
+        if (reportList.length <= 1) {
+          switcher.style.display = "none";
+          switcher.innerHTML = "";
+          return;
+        }
+        switcher.style.display = "";
+        switcher.innerHTML = reportList.map((item, idx) => {
+          const label = item.tabLabel || item.sectionShort || item.examLabel || `作文 ${idx + 1}`;
+          return `<button class="seg-btn ${idx === currentReportIndex ? "active" : ""}" type="button" data-idx="${idx}">${escapeHtml(label)}</button>`;
+        }).join("");
+
+        switcher.querySelectorAll(".seg-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            if (Number.isNaN(idx) || !reportList[idx] || idx === currentReportIndex) return;
+            currentReportIndex = idx;
+            currentData = reportList[idx];
+            currentFilter = "all";
+            closeIssuePopover();
+            document.querySelectorAll("#filterRow .pill").forEach(p => {
+              p.classList.toggle("active", p.getAttribute("data-filter") === "all");
+            });
+            renderSwitcher();
+            renderAll();
+            showToast(`已切换至 ${btn.textContent}`);
           });
-          renderAll();
-          showToast(key === "essayB" ? "已切换至大作文试卷" : "已切换至小作文试卷");
         });
-      });
+      }
 
       document.querySelectorAll("#filterRow .pill").forEach(pill => {
         pill.addEventListener("click", () => {
@@ -1980,7 +2006,8 @@
       const jsonModal = document.getElementById("jsonModal");
       const jsonInput = document.getElementById("jsonInput");
       document.getElementById("openJsonBtn").addEventListener("click", () => {
-        jsonInput.value = JSON.stringify(currentData, null, 2);
+        const payload = reportList.length > 1 ? reportList : currentData;
+        jsonInput.value = JSON.stringify(payload, null, 2);
         jsonModal.classList.add("open");
         jsonModal.setAttribute("aria-hidden", "false");
       });
@@ -1998,16 +2025,24 @@
       document.getElementById("applyJsonBtn").addEventListener("click", () => {
         try {
           const parsed = JSON.parse(jsonInput.value);
-          if (!parsed || typeof parsed.score === "undefined" || !Array.isArray(parsed.paragraphs)) {
+          const list = Array.isArray(parsed) ? parsed : [parsed];
+          const valid = list.length > 0 && list.every(item => item && typeof item.score !== "undefined" && Array.isArray(item.paragraphs));
+          if (!valid) {
             showToast("JSON 缺少必要字段（如 score / paragraphs）");
             return;
           }
-          currentData = parsed;
+          reportList = list;
+          currentReportIndex = 0;
+          currentData = reportList[0];
           currentFilter = "all";
           closeIssuePopover();
+          document.querySelectorAll("#filterRow .pill").forEach(p => {
+            p.classList.toggle("active", p.getAttribute("data-filter") === "all");
+          });
+          renderSwitcher();
           renderAll();
           closeModal();
-          showToast("已应用自定义批改数据");
+          showToast(reportList.length > 1 ? `已应用 ${reportList.length} 篇批改数据` : "已应用单篇批改数据");
         } catch (err) {
           showToast("JSON 格式有误，请检查括号与引号");
         }
@@ -2020,6 +2055,7 @@
         }
       });
 
+      renderSwitcher();
       renderAll();
     })();
   </script>
